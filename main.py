@@ -30,6 +30,10 @@ def main():
             path = os.path.join(d, "entry.txt")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(line + "\n")
+            # Read-back verification: the file must hold exactly the line + newline.
+            with open(path, "r", encoding="utf-8") as f:
+                if f.read() != line + "\n":
+                    raise SystemExit("entry.txt read-back mismatch")
             written = path
             break
         except OSError:
